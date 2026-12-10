@@ -323,6 +323,29 @@ app.get('/equipments', async (req, res) => {
   res.send(result);
 })
 
+
+//home 6ta product nite chai
+app.get('/equipments-six', async (req, res) => {
+  const result = await addEquipements
+    .find()
+    .limit(6)
+    .toArray();
+
+  res.send(result);
+});
+
+
+//home recent added equipments
+app.get('/recent-equipments', async (req, res) => {
+  const result = await addEquipements
+    .find({ status: 'approved' })
+    .sort({ createdAt: -1 })
+    .limit(6)
+    .toArray();
+
+  res.send(result);
+});
+
 //admin equipment stutas change api
 app.patch("/equipments/:id/status", async (req, res) => {
   try {
